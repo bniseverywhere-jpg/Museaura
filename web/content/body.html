@@ -1,0 +1,249 @@
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo mark-name" href="#top">museaura</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#origin">Story</a></div>
+      <div class="nav__item"><a class="nav__link" href="#journey">Concept</a></div>
+      <div class="nav__item"><a class="nav__link" href="#formula">Ingredients</a></div>
+      <div class="nav__item"><a class="nav__link" href="#say">Your say</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#join">Join Early Access</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- page 1: the hero keeps its marble -->
+  <section class="hero hero--inset" data-enter aria-labelledby="hero-h">
+    <div class="hero__frame">
+      <canvas class="surface" data-surface="light" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+      <div class="hero__left">
+        <p class="hero__status"><span aria-hidden="true"></span>A premium skincare brand, in development</p>
+        <p class="hero__name mark-name">museaura</p>
+        <h1 id="hero-h" class="as-written">Truth <em>over trend.</em></h1>
+        <p>Every brand has a story.</p>
+      </div>
+      </div>
+      <canvas class="motes" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- page 1, continued: the words light up as you read (story.js) -->
+  <section id="origin" class="origin" aria-label="Our story">
+    <div class="origin__stage wash">
+      <div class="origin__tint" aria-hidden="true"></div>
+      <canvas class="motes" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="say" data-words data-reveal>Ours began with the most honest part of us.</p>
+        <div class="eyes"><svg class="eye" aria-hidden="true"></svg>
+        <p class="say--reveal mark-name" aria-label="The eyes."><span class="ch" style="--i:0" aria-hidden="true">T</span><span class="ch" style="--i:1" aria-hidden="true">h</span><span class="ch" style="--i:2" aria-hidden="true">e</span><span class="ch" style="--i:3" aria-hidden="true">&nbsp;</span><span class="ch" style="--i:4" aria-hidden="true">e</span><span class="ch" style="--i:5" aria-hidden="true">y</span><span class="ch" style="--i:6" aria-hidden="true">e</span><span class="ch" style="--i:7" aria-hidden="true">s</span><span class="ch" style="--i:8" aria-hidden="true">.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- page 2 -->
+  <section id="belief" aria-labelledby="belief-h">
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="wrap belief">
+      <h2 id="belief-h" data-reveal class="as-written">Eyes don’t lie. <em>Neither should eye care.</em></h2>
+      <div class="belief__grid">
+        <p class="belief__body" data-ink>The skin around the eyes is delicate, constantly moving and exposed to long days, screens, dry air, weather and everyday environmental stress.</p>
+        <div class="concerns" data-reveal>
+          <p>That can show up as</p>
+          <ul>
+            <li><button class="cw cw--dry" type="button" aria-expanded="false" aria-controls="note-dry">dehydration</button>,<div class="note" id="note-dry" hidden><p>This skin is thinner and has fewer oil glands, so screens, air-conditioning and long days dry it out first.</p><p class="note__help">Drink water through the day, and pat on a light, hydrating eye product morning and night.</p></div></li>
+            <li><button class="cw cw--puff" type="button" aria-expanded="false" aria-controls="note-puff">puffiness</button>,<div class="note" id="note-puff" hidden><p>Fluid settles under the eyes overnight, and salty food, short sleep or allergies add to it.</p><p class="note__help">Sleep with your head a little raised, go easy on salt in the evening, and press something cool on the area in the morning.</p></div></li>
+            <li><button class="cw cw--tone" type="button" aria-expanded="false" aria-controls="note-tone">uneven-looking tone</button>,<div class="note" id="note-tone" hidden><p>Thin skin lets shadows show through, and sun and long days can deepen them.</p><p class="note__help">Wear sunscreen and sunglasses outdoors, keep a steady sleep routine, and care for the area gently every day.</p></div></li>
+            <li><button class="cw cw--line" type="button" aria-expanded="false" aria-controls="note-line">fine lines</button><div class="note" id="note-line" hidden><p>You blink thousands of times a day, and thin, dry skin creases more easily.</p><p class="note__help">Keep the skin moisturised, wear sunglasses in bright light, and try not to rub your eyes.</p></div></li>
+            <li>and <button class="cw cw--tired" type="button" aria-expanded="false" aria-controls="note-tired">tired-looking skin</button>.<div class="note" id="note-tired" hidden><p>Late nights, screen strain and dry air show around the eyes first.</p><p class="note__help">Take short screen breaks, keep regular sleep, and start the day with something cool and refreshing on the area.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- page 3: the cards pile up as you scroll (story.js) -->
+  <section id="noise" class="noise" aria-labelledby="noise-h">
+    <canvas class="motes" aria-hidden="true" style="z-index:0;pointer-events:none"></canvas>
+    <div class="noise__stage">
+      <canvas class="surface" data-surface="light" aria-hidden="true"></canvas>
+      <div class="noise__veil" aria-hidden="true"></div>
+      <canvas class="motes" aria-hidden="true"></canvas>
+      <div class="wrap noise__grid">
+        <div class="noise__words">
+          <h2 id="noise-h" class="as-written">But here’s <em>the problem.</em></h2>
+          <p>Different concerns can have different causes and different needs.</p>
+          <p>Yet eye care often becomes:</p>
+        </div>
+        <div class="noise__pile" aria-label="one product for hydration, another for puffiness, another for tone, another trend every few weeks">
+          <p class="noise__card noise__card--lav">one product for hydration,</p>
+          <p class="noise__card noise__card--champ">another for puffiness,</p>
+          <p class="noise__card noise__card--blue">another for tone,</p>
+          <p class="noise__card noise__card--pink">another trend every few weeks.</p>
+        </div>
+      </div>
+      <p class="noise__end wrap as-written">One small area. <em>Too much noise.</em></p>
+    </div>
+  </section>
+
+  <!-- pages 4 and 5: the camera over the real product photograph (journey.js) -->
+  <section id="journey" class="journey" aria-labelledby="journey-h">
+    <canvas class="motes" aria-hidden="true" style="z-index:0;pointer-events:none"></canvas>
+    <div class="journey__stage">
+      <canvas class="surface" data-surface="light" aria-hidden="true"></canvas>
+      <div class="journey__veil" aria-hidden="true"></div>
+      <div class="journey__words">
+        <article class="chapter" data-from="0" data-to="0.27">
+          <h2 id="journey-h" class="as-written">We think it can be <em>simpler.</em></h2>
+          <p>Care for the periocular area as a whole. Not just one concern at a time.</p>
+        </article>
+        <article class="chapter" data-from="0.27" data-to="0.52">
+          <p class="chapter__lead">That’s where our first museaura concept begins:</p>
+          <h2 class="as-written">a periocular <em>hydrogel.</em></h2>
+        </article>
+        <article class="chapter lockup" data-from="0.52" data-to="0.76">
+          <p class="lockup__stack">One area.</p>
+          <p class="lockup__stack">Multiple needs.</p>
+          <p class="lockup__stack"><em>One thoughtful formula.</em></p>
+        </article>
+        <article class="chapter" data-from="0.76" data-to="1">
+          <h2 class="as-written chapter__h--mid">Our goal isn’t to change your eyes.</h2>
+          <p>It’s to help take better care of the skin around them.</p>
+          <ul class="goals">
+            <li>Support the skin.</li>
+            <li>Maintain hydration.</li>
+            <li>Reduce unnecessary routine overload.</li>
+            <li>Make periocular care easier to understand.</li>
+          </ul>
+        </article>
+      </div>
+      <figure class="journey__photo" data-reveal>
+        <div class="journey__view"><p class="hero__status journey__tag"><span aria-hidden="true"></span>First batch, in MVP testing</p><div class="journey__track">
+          <img src="img/batch-1.webp" alt="A folded lab coat, lavender gloves and safety glasses on the lab bench" decoding="async">
+          <img src="img/batch-2.webp" alt="The apparatus for the first batch: a clear glass tray of beakers, a flask, a funnel and a wash bottle" decoding="async">
+          <img src="img/batch-4.webp" alt="Two beakers on the lab bench, one with clear liquid and a glass rod, one with a little powder" decoding="async">
+          <img src="img/batch-3.webp" alt="Raw ingredient samples in glass dishes, jars and on weighing paper" decoding="async">
+          <img src="img/gel-jar.webp" alt="The clear gel in a small glass jar labelled museaura, 50 g" decoding="async">
+          <img src="img/batch-5.webp" alt="museaura Hydration Eye Gel tubes in blue and lavender beside their cartons" decoding="async">
+        </div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the texture: gel on skin, kept -->
+  <section id="texture" aria-labelledby="texture-h">
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="skin" data-open>
+        <canvas class="skin__gel" aria-hidden="true"></canvas>
+        <div class="skin__copy">
+          <p class="kicker">Hydrate · Soothe · Refresh</p>
+          <h2 id="texture-h" data-reveal>a clear gel, <em>light on the skin</em></h2>
+          <p>Lightweight and fragrance-free. The feel we are designing for: clear, and gone into the skin without a film.</p>
+        </div>
+        <ul class="skin__facts"><li>Lightweight</li><li>Fragrance-free</li><li>Multifunctional</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- page 6: the dark ink -->
+  <section id="formula" data-open aria-labelledby="formula-h">
+    <canvas class="surface" data-surface="dark" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 id="formula-h" data-reveal class="as-written">Every ingredient <em>should have a reason.</em></h2>
+      <ol class="answers">
+        <li><button class="flip" type="button" aria-pressed="false"><span class="flip__face flip__front">Some hydrate.</span><span class="flip__face flip__back">Hydration helps the thin skin around the eyes hold water, so it feels softer and looks smoother.</span></button></li>
+        <li><button class="flip" type="button" aria-pressed="false"><span class="flip__face flip__front">Some soothe.</span><span class="flip__face flip__back">Soothing ingredients help calm skin that feels tight or sensitive after a long day.</span></button></li>
+        <li><button class="flip" type="button" aria-pressed="false"><span class="flip__face flip__front">Some support the skin barrier.</span><span class="flip__face flip__back">The barrier is the skin’s outer layer. Supporting it helps keep water in and everyday stress out.</span></button></li>
+        <li class="answers__long"><button class="flip" type="button" aria-pressed="false"><span class="flip__face flip__front">Some help with the appearance of puffiness or uneven-looking tone.</span><span class="flip__face flip__back">They help the area look less puffy, brighter and more even.</span></button></li>
+      </ol>
+      <p class="lede">Together, they create the formula.</p>
+      <p class="lede mvp">We will explain each ingredient, and the concern it helps with, once we finalise our MVP testing.</p>
+      <ul class="nos">
+        <li>No miracle language.</li>
+        <li>No unnecessary complexity.</li>
+        <li>No ingredient added just because it is trending.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- page 7: each promise is struck through as it comes into view (story.js) -->
+  <section id="limits" data-open aria-labelledby="limits-h">
+    <div class="wrap">
+      <h2 id="limits-h" data-reveal class="as-written">And skincare should be honest <em>about its limits.</em></h2>
+      <ul class="cannot">
+        <li data-reveal>It cannot <s>change genetics.</s></li>
+        <li data-reveal>It cannot <s>change facial anatomy.</s></li>
+        <li data-reveal>It cannot <s>replace sleep.</s></li>
+        <li data-reveal>It cannot <s>promise perfect skin overnight.</s></li>
+      </ul>
+      <p class="can as-written" data-reveal>But it can support your skin <em>consistently, thoughtfully and realistically.</em></p>
+      <p class="understand" data-ink>Better care starts with understanding what you are actually caring for.</p>
+    </div>
+  </section>
+
+  <!-- page 8: your say, saved to the feedback table -->
+  <section id="say" aria-labelledby="say-h">
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="saybox wash" data-open>
+        <div>
+          <p class="kicker">Your say</p>
+          <h2 id="say-h" data-reveal class="as-written">museaura is <em>still becoming.</em></h2>
+          <p>And we would rather build with real experiences than assumptions.</p>
+          <p class="saybox__note">Your feedback helps shape what comes next.</p>
+        </div>
+        <form class="form" action="/api/feedback" method="post" data-endpoint="/api/feedback" data-sent="Thank you. Your thoughts are with us, and they help shape what comes next." novalidate>
+          <fieldset class="asks">
+            <legend class="sr">Choose a question</legend>
+            <label><input type="radio" name="topic" value="routine" checked> What does eye care get wrong for you?</label>
+            <label><input type="radio" name="topic" value="education"> What feels confusing?</label>
+            <label><input type="radio" name="topic" value="other"> What do you wish existed?</label>
+          </fieldset>
+          <div class="field"><label for="f-say">Share your thoughts.</label>
+            <textarea id="f-say" name="message" rows="5" required minlength="5" maxlength="1500" aria-describedby="f-say-err"></textarea>
+            <p class="field__error" id="f-say-err" hidden>Write at least a few words, up to 1,500 characters.</p></div>
+          <div hidden><label for="f-say-web">Leave this empty</label><input id="f-say-web" name="website" type="text" autocomplete="off"></div>
+          <button class="btn btn--primary" type="submit">Share your thoughts</button>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- page 9: early access -->
+  <section id="join" aria-labelledby="join-h">
+    <canvas class="surface" data-surface="light" aria-hidden="true"></canvas>
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="join wash" data-open>
+        <div>
+          <h2 id="join-h" data-reveal class="as-written">Want to see where museaura <em>goes next?</em></h2>
+          <p>Be first to hear about: product development, formula updates, testing, and launch.</p>
+        </div>
+        <form class="form" action="/api/early-access" method="post" data-endpoint="/api/early-access" data-sent="You’re in. We’ll write about product development, formula updates, testing and launch." novalidate>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div hidden><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" autocomplete="off"></div>
+          <button class="btn btn--primary" type="submit">Join Early Access</button>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact">
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">museaura</p>
+    <div class="foot">
+      <span>MUSEAURA &nbsp;·&nbsp; Truth over trend. &nbsp;·&nbsp; &copy; 2026</span>
+      <nav aria-label="Footer"><a href="#origin">Story</a><a href="#journey">Concept</a><a href="#formula">Ingredients</a><a href="#say">Your say</a><a href="#join">Early Access</a><a href="/admin" rel="nofollow">Team login</a></nav>
+    </div>
+  </div>
+</footer>

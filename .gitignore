@@ -1,0 +1,7 @@
+.env
+.env.*
+*.sqlite3
+node_modules/
+.next/
+*.log
+next-env.d.ts
