@@ -22,8 +22,10 @@ export default function Loader() {
     // hundreds nudge over just as the digit to their right wraps from 9 to 0.
     const render = () => {
       const v = state.v;
-      const lift = (x: number) => Math.floor(x) + gsap.parseEase("power3.inOut")(Math.min(Math.max((x % 1) - 0.82, 0) / 0.18, 1));
-      const pos = [lift(v / 100) % 10, lift(v / 10) % 10, v % 10];
+      // a digit only moves while the digit to its right wraps from 9 to 0 (the last `w` of that cycle)
+      const ease = gsap.parseEase("power3.inOut");
+      const lift = (x: number, w: number) => Math.floor(x) + ease(Math.min(Math.max((x % 1) - (1 - w), 0) / w, 1));
+      const pos = [lift(v / 100, 0.01) % 10, lift(v / 10, 0.1) % 10, v % 10];
       pos.forEach((p, i) => cols.current[i] && gsap.set(cols.current[i], { yPercent: -p * 10 }));
       if (bar.current) bar.current.style.transform = `scaleX(${v / 100})`;
     };
