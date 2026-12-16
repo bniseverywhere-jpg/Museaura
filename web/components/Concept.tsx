@@ -29,6 +29,9 @@ export default function Concept() {
   useGsap(root, () => {
     gsap.registerPlugin(ScrollTrigger);
     const dist = () => track.current!.scrollWidth - innerWidth;
+    const hold = () => innerHeight * 0.9; // the last panel stays on screen for a while instead of running off
+    // one trigger pins the section for the slide plus the hold, another moves the track during the slide only
+    const pin = ScrollTrigger.create({ trigger: root.current, start: "top top", end: () => `+=${dist() + hold()}`, pin: true, invalidateOnRefresh: true });
     const tween = gsap.to(track.current, {
       x: () => -dist(),
       ease: "none",
@@ -37,7 +40,6 @@ export default function Concept() {
         start: "top top",
         end: () => `+=${dist()}`,
         scrub: 0.8,
-        pin: true,
         invalidateOnRefresh: true,
         // the cards sway with the scroll speed and settle back with a spring
         onUpdate: (self) => {
@@ -58,11 +60,27 @@ export default function Concept() {
       if (photo) gsap.from(photo, { scale: 1.3, duration: 1.4, ease: "power3.out", scrollTrigger: at(c) });
       gsap.from(c.querySelectorAll("h3, p"), { y: 34, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.15, ease: "back.out(1.8)", scrollTrigger: at(c) });
     });
+    // inside each problem card the sentence fills in word by word as the card slides across, and the title opens up
+    cards.forEach((c) => {
+      const p = c.querySelector("p");
+      const h = c.querySelector("h3");
+      if (p && !p.dataset.split) {
+        p.dataset.split = "1";
+        const words = (p.textContent ?? "").split(/\s+/).filter(Boolean);
+        p.textContent = "";
+        const spans = words.map((w) => { const sp = document.createElement("span"); sp.textContent = w + " "; p.append(sp); return sp; });
+        gsap.fromTo(spans, { opacity: 0.2 }, { opacity: 1, stagger: 0.06, ease: "none", scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 88%", end: "left 30%", scrub: 0.4 } });
+      }
+      if (h) gsap.fromTo(h, { letterSpacing: "0.12em" }, { letterSpacing: "0em", ease: "none", scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 92%", end: "left 45%", scrub: 0.4 } });
+    });
     // the last panel does something different: the headline is wiped in, then the promises slide in one by one
     const ans = root.current!.querySelector<HTMLElement>(`.${s.cAnswer}`)!;
     const at2 = at(ans);
     gsap.from(ans.querySelector("h2"), { clipPath: "inset(0 100% 0 0)", x: -30, duration: 1.3, ease: "power3.inOut", scrollTrigger: at2 });
-    gsap.from(ans.querySelectorAll("li"), { x: -60, opacity: 0, duration: 0.9, stagger: 0.18, delay: 0.7, ease: "power3.out", scrollTrigger: at2 });
+    // while the panel is held, the three promises rise in one after another as you scroll
+    const lis = ans.querySelectorAll("li");
+    const lit = gsap.timeline({ scrollTrigger: { start: () => pin.start + dist() * 0.97, end: () => pin.end, scrub: 0.6, invalidateOnRefresh: true } });
+    lit.fromTo(lis, { y: 70, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 1, stagger: 0.9, ease: "back.out(1.4)" });
     const intro = root.current!.querySelector(`.${s.cIntro}`)!;
     gsap.from(intro.children, { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "back.out(1.6)", delay: 0.2 });
   });
@@ -92,6 +110,7 @@ export default function Concept() {
           </article>
         ))}
         <div className={s.cAnswer}>
+         <div className={s.cAnswerCard}>
           <h2 className={s.answerHead}>
             One gel for the eyes, <span className={s.answerAccent}>honestly explained.</span>
           </h2>
@@ -103,6 +122,7 @@ export default function Concept() {
               </li>
             ))}
           </ul>
+         </div>
         </div>
       </div>
     </section>

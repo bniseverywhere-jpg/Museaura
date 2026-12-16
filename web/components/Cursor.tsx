@@ -11,12 +11,26 @@ export default function Cursor() {
     if (!matchMedia("(pointer: fine)").matches) return;
     document.documentElement.classList.add("has-cursor");
     let x = 0, y = 0, dx = 0, dy = 0, raf = 0;
-    const hot = { link: false, tube: false };
-    const paint = () => dot.current?.classList.toggle(s.hot, hot.link || hot.tube);
+    const hot = { link: false, tube: false, text: false };
+    let zoomed: Element | null = null;
+    const paint = () => {
+      dot.current?.classList.toggle(s.hot, hot.link || hot.tube);
+      dot.current?.classList.toggle(s.text, hot.text && !hot.link && !hot.tube);
+    };
     const onMove = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
-      hot.link = !!(e.target as Element).closest?.("a,button,input,textarea,[data-hot]");
+      const t = e.target as Element;
+      hot.link = !!t.closest?.("a,button,input,textarea,[data-hot]");
+      // text anywhere on the page reacts: the ring swells and the hovered line grows
+      const txt = t.closest?.('p,h2,h3,li,dt,dd,label,[data-text],[class*="hero_word__"],[class*="hero_tag"]') ?? null;
+      hot.text = !!txt;
+      const grow = txt && !hot.link ? txt : null;
+      if (grow !== zoomed) {
+        zoomed?.classList.remove("zoom-on");
+        grow?.classList.add("zoom-on");
+        zoomed = grow;
+      }
       paint();
     };
     const onTube = (e: Event) => {

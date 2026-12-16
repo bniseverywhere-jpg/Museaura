@@ -17,14 +17,14 @@ export default function YourSay() {
   useGsap(root, () => {
     gsap.registerPlugin(ScrollTrigger);
     const lines = gsap.utils.toArray<HTMLElement>(`.${s.sayHead} .${s.line}`);
-    gsap.from(lines, { y: 50, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: root.current, start: "top 65%" } });
-    gsap.from(`.${s.chip}, .${s.chipOn}`, { scale: 0.6, opacity: 0, duration: 0.7, stagger: 0.08, ease: "back.out(2.2)", scrollTrigger: { trigger: `.${s.chips}`, start: "top 90%" } });
+    gsap.from(lines, { y: 50, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: root.current, start: "top 65%", toggleActions: "play none none reverse" } });
+    gsap.from(`.${s.chip}, .${s.chipOn}`, { scale: 0.6, opacity: 0, duration: 0.7, stagger: 0.08, ease: "back.out(2.2)", scrollTrigger: { trigger: `.${s.chips}`, start: "top 90%", toggleActions: "play none none reverse" } });
     gsap.from(`.${s.sayForm}`, {
       opacity: 0,
       y: 40,
       duration: 1,
       ease: "power3.out",
-      scrollTrigger: { trigger: `.${s.sayForm}`, start: "top 85%" },
+      scrollTrigger: { trigger: `.${s.sayForm}`, start: "top 85%", toggleActions: "play none none reverse" },
     });
   });
 

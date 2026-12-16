@@ -24,3 +24,8 @@
   transform: scale(2.6);
   background: color-mix(in srgb, var(--ink) 35%, transparent);
 }
+/* over plain text: a medium ring, between the dot and the link bubble */
+.text::after {
+  transform: scale(1.9);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}

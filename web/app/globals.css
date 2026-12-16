@@ -100,3 +100,17 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink);
 }
+
+/* hovered text grows a little (fine pointers, whole page). `scale` is separate from GSAP's transform, so the two never fight. */
+@media (pointer: fine) {
+  :is(main p, main h2, main h3, main li, main dt, main dd, main label, [data-text], [class*="hero_word__"], [class*="hero_tag"]):not([data-hot]) {
+    transition: scale 0.4s var(--ease);
+    transform-origin: 0 50%;
+  }
+  .zoom-on {
+    scale: 1.07 !important;
+  }
+}
+@media (pointer: fine) {
+  [class*="hero_word__"], [class*="hero_tag"] { transform-origin: 50% 50%; }
+}

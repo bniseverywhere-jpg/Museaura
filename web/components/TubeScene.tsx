@@ -111,10 +111,11 @@ export default function TubeScene() {
       k = damp(k, over ? 1 : 0, 4, dt);
       tilt = damp(tilt, tiltTo, 3, dt);
       const e = k * k * (3 - 2 * k);
-      holder.position.set(tube.x * halfW, tube.y * halfH, 0);
+      const t = now / 1000; // slow idle drift so the tube is never frozen: a gentle float, sway and quarter-turn
+      holder.position.set((tube.x + Math.sin(t * 0.45) * 0.012) * halfW, (tube.y + Math.sin(t * 0.7) * 0.028) * halfH, 0);
       holder.scale.setScalar(tube.s * (1 + 0.06 * e));
-      holder.rotation.y = tube.rot + tilt * 0.5 * e - 0.15;
-      holder.rotation.z = -0.35 + 0.2 * e; // lean like the product photo
+      holder.rotation.y = tube.rot + tilt * 0.5 * e - 0.15 + Math.sin(t * 0.4) * 0.3;
+      holder.rotation.z = -0.35 + 0.2 * e + tube.roll + Math.sin(t * 0.55) * 0.07; // lean like the product photo
       el.style.opacity = String(tube.o * tube.intro);
       renderer.render(scene, camera);
     };
@@ -135,7 +136,7 @@ export default function TubeScene() {
     <div
       ref={host}
       aria-hidden
-      style={{ position: "fixed", inset: 0, zIndex: 3, pointerEvents: "none", opacity: 0, filter: "drop-shadow(0 22px 26px rgba(70, 40, 110, 0.22))" }}
+      style={{ position: "fixed", inset: 0, zIndex: 60, pointerEvents: "none", opacity: 0, filter: "drop-shadow(0 22px 26px rgba(70, 40, 110, 0.22))" }}
     />
   );
 }

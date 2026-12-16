@@ -179,6 +179,10 @@
   font-style: normal;
   color: var(--iris);
 }
+.cAnswerCard {
+  display: grid;
+  gap: 28px;
+}
 .cAnswer ul {
   list-style: none;
   max-width: 50%;
@@ -228,14 +232,14 @@
   width: min(500px, 100%);
   aspect-ratio: 1; /* square, and it grows if the text needs more room */
   align-content: center;
-  padding: clamp(20px, 2.4vw, 34px);
-  border-radius: 12px;
-  /* matte glass: translucent and frosted, with no highlight or shine */
-  background: color-mix(in srgb, var(--magnolia) 30%, transparent);
-  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
-  backdrop-filter: blur(14px) saturate(115%);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
-  box-shadow: 0 18px 50px color-mix(in srgb, var(--ink) 18%, transparent);
+  padding: clamp(22px, 2.6vw, 36px);
+  border-radius: 20px;
+  /* matte frosted glass: a soft tint that fades downward, heavy blur, a thin pale edge, no shine */
+  background: linear-gradient(165deg, color-mix(in srgb, var(--magnolia) 44%, transparent) 0%, color-mix(in srgb, var(--magnolia) 22%, transparent) 100%);
+  border: 1.5px solid color-mix(in srgb, #fff 50%, transparent);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 16%, transparent);
   color: var(--ink);
   display: grid;
   gap: 14px;
@@ -279,10 +283,14 @@
   font-stretch: 112%;
 }
 .fLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
   font-size: 15px;
   font-weight: 600;
 }
 .fLinks a {
+  align-self: flex-start;
   border-bottom: 1.5px solid currentColor;
   transition: color 0.3s;
 }
@@ -290,26 +298,27 @@
   color: var(--iris);
 }
 @media (max-width: 800px) {
+  /* on a phone: the photograph first, the frosted card under it, on the plain section colour */
   .fStage {
     aspect-ratio: auto;
     display: block;
     padding: 0;
-    background: var(--magnolia);
+    overflow: visible;
+    border-radius: 0;
   }
   .fImg {
     position: static;
     height: auto;
     aspect-ratio: 16 / 10;
     z-index: 0;
+    border-radius: 14px;
+    margin-bottom: 12px;
   }
   .fGlass {
-    width: 100%;
+    width: auto;
     aspect-ratio: auto;
-    border-radius: 0;
-    background: var(--magnolia);
-    backdrop-filter: none;
-    border: 0;
     box-shadow: none;
+    background: color-mix(in srgb, var(--magnolia) 62%, transparent);
   }
 }
 
@@ -467,7 +476,7 @@
 /* ---------- early access (saturated) ---------- */
 .join {
   position: relative;
-  min-height: 130svh;
+  min-height: 100svh;
   background: var(--iris);
   color: var(--magnolia);
   padding: clamp(96px, 12vw, 160px) clamp(16px, 2.5vw, 32px) 0;
@@ -562,28 +571,33 @@
 .thanksLight {
   align-self: end;
 }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 24px;
+  padding: 18px 0 22px;
+  border-top: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 14px;
+}
+.fLogo {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: 0.03em;
+  font-size: 15px;
+}
+.fRight {
+  margin-left: auto;
+  opacity: 0.8;
+}
 .footer a {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 13px;
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s;
 }
 .footer a:hover {
   border-bottom-color: currentColor;
-}
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 32px 0;
-  margin-top: 28px;
-  border-top: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* ---------- small screens ---------- */
@@ -595,21 +609,68 @@
     position: static;
   }
   .cAnswer ul {
+    max-width: none;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   .cAnswer {
-    padding: 24px;
-    /* on a narrow screen the photo is a crisp banner above the text, not an enlarged background */
+    /* the whole photograph is shown clear as a band under the header, the same photograph continues soft behind the glass card, and the panel runs edge to edge */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-left: 0;
+    flex-basis: 100vw;
+    padding: 12px;
+    align-content: end;
     background: var(--lilac);
   }
-  .cAnswer::before {
+  .cAnswer::before,
+  .cAnswer::after {
     content: "";
-    display: block;
-    aspect-ratio: 1672 / 941;
-    margin: -24px -24px 20px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: -1;
     background: url("/images/product-wide.webp") center / cover no-repeat;
   }
+  .cAnswer::before {
+    inset: -30px;
+    left: -30px;
+    right: -30px;
+    filter: blur(22px) saturate(1.1);
+  }
+  .cAnswer::after {
+    top: 64px;
+    aspect-ratio: 1672 / 941;
+    background-size: 100% 100%;
+  }
+  .cAnswerCard {
+    padding: 18px 16px;
+    border-radius: 20px;
+    background: linear-gradient(165deg, color-mix(in srgb, var(--magnolia) 44%, transparent) 0%, color-mix(in srgb, var(--magnolia) 22%, transparent) 100%);
+    border: 1.5px solid color-mix(in srgb, #fff 50%, transparent);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 16%, transparent);
+    gap: 12px;
+  }
+  .cAnswerCard ul { gap: 8px; }
+  .cAnswerCard .answerHead { font-size: clamp(24px, 7vw, 30px); max-width: none; }
+  .cAnswer li {
+    border-top: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, #fff 30%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 45%, transparent);
+  }
+  .cAnswer li p { font-size: 13.5px; line-height: 1.4; }
+  .cAnswer li h3 { font-size: 17px; margin-bottom: 4px; }
+  .join {
+    min-height: auto;
+    padding-top: 110px;
+  }
+  .footer { gap: 6px 18px; font-size: 13px; }
+  .fRight { margin-left: 0; width: 100%; }
   .jRow {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 8px;

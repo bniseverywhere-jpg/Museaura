@@ -19,9 +19,7 @@ export default function Founder() {
   const root = useRef<HTMLElement>(null);
   useGsap(root, () => {
     gsap.registerPlugin(ScrollTrigger);
-    gsap.fromTo(`.${s.fImg}`, { scale: 1.06 }, { scale: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(`.${s.fGlass}`, { y: 80, opacity: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: root.current, start: "top 55%" } });
-    gsap.from(`.${s.fGlass} li`, { y: 16, opacity: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 40%" } });
+    gsap.from(`.${s.fGlass}`, { y: 80, opacity: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: root.current, start: "top 55%", toggleActions: "play none none reverse" } });
   });
   return (
     <section ref={root} id="founder" className={s.founder}>
@@ -41,7 +39,6 @@ export default function Founder() {
           <p className={s.fName}>Nancy Bhardwaj</p>
           <p className={s.fLinks}>
             <a href="mailto:nancy@museaura.in">nancy@museaura.in</a>
-            <span aria-hidden> · </span>
             <a href="https://www.linkedin.com/in/nancy-801b913b4" target="_blank" rel="noreferrer">LinkedIn</a>
           </p>
         </div>

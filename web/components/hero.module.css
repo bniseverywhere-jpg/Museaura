@@ -231,21 +231,39 @@ a:hover .roll::after {
 
 /* ---------- responsive ---------- */
 @media (max-width: 800px) {
-  .links { display: none; }
+  /* readable size: the four links and the button, with the wordmark left out because the hero already spells it out */
+  .nav { top: 8px; gap: 8px; padding: 3px 3px 3px 11px; font-size: 9.5px; letter-spacing: 0.02em; max-width: calc(100vw - 16px); }
+  .logo { display: none; }
+  .links { gap: 8px; }
+  .pill { padding: 7px 9px; }
+  .hero {
+    grid-template-rows: auto 1fr auto auto auto;
+    row-gap: 18px;
+    padding-bottom: 28px;
+  }
   .words {
     flex-direction: column;
     justify-content: space-between;
-    padding: 12svh 0 18svh;
+    padding: 92px 0 258px; /* clear of the nav above and the info block below; */ /* MUSE high, AURA low: the tube sits in the gap between them */
   }
-  .word { font-size: clamp(56px, 23vw, 300px); }
-  .left {
-    grid-area: 3 / 1;
-    max-width: 200px;
-    margin-bottom: 70px;
+  .word { font-size: clamp(56px, 24vw, 300px); }
+  .left { grid-area: 3 / 1; max-width: none; margin: 0; }
+  .copy { font-size: 16px; line-height: 1.5; text-align: center; max-width: 30em; margin-inline: auto; }
+  /* the spec list becomes a tidy three-column strip */
+  .right { position: static; grid-area: 4 / 1; }
+  .right dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+  .right dl div {
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0 0;
+    border-bottom: 0;
+    border-top: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent);
+    font-size: 16px;
   }
-  .right, .copy { display: none; }
+  .right dt { font-size: 10px; }
+  .foot { grid-area: 5 / 1; justify-content: stretch; }
   .foot .mono, .line { display: none; }
-  .foot { justify-content: flex-end; }
+  .cta { width: 100%; justify-content: center; padding: 18px 26px; }
 }
 
 .pill, .cta { white-space: nowrap; }
@@ -270,12 +288,10 @@ a:hover .roll::after {
 .tag0 { left: 12%; top: 26%; }
 .tag1 { right: 14%; top: 30%; animation-delay: -1.5s; }
 .tag2 { left: 20%; bottom: 30%; animation-delay: -3s; }
-.tag3 { right: 20%; bottom: 36%; animation-delay: -2s; }
+.tag3 { right: 20%; bottom: 29%; animation-delay: -2s; }
 @keyframes bob {
   50% { translate: 0 -10px; }
 }
 @media (max-width: 800px) {
-  .tag2, .tag3 { display: none; }
-  .tag0 { left: 6%; top: 20%; }
-  .tag1 { right: 6%; top: 24%; }
+  .tag { display: none; } /* they collided with the big words on a phone */
 }
