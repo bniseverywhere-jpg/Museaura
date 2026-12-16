@@ -1,0 +1,26 @@
+.dot {
+  position: fixed;
+  left: -9px;
+  top: -9px;
+  z-index: 100;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  display: none;
+}
+:global(.has-cursor) .dot {
+  display: block;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--orchid);
+  mix-blend-mode: normal;
+  transition: transform 0.35s var(--ease), background 0.3s;
+}
+.hot::after {
+  transform: scale(2.6);
+  background: color-mix(in srgb, var(--orchid) 70%, transparent);
+}

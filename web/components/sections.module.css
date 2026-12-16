@@ -1,0 +1,551 @@
+/* Palette (globals.css): violet = deep, orchid, lilac, magnolia = lightest */
+
+.mono {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.num,
+.cardNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.line > span {
+  display: block;
+}
+.bigHead,
+.bigHeadLilac,
+.joinHead {
+  font-size: clamp(44px, 9vw, 160px);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- marquee ---------- */
+.marquee {
+  background: var(--orchid);
+  color: var(--magnolia);
+  overflow: hidden;
+  padding: 18px 0;
+  white-space: nowrap;
+}
+.marqueeViolet {
+  background: var(--violet);
+  color: var(--lilac);
+}
+.marqueeTrack {
+  display: inline-flex;
+  width: max-content;
+  font-size: clamp(28px, 5vw, 72px);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.marqueeTrack span {
+  padding-right: 0.5em;
+}
+
+/* ---------- story (dark, pinned) ---------- */
+.story {
+  min-height: 100svh;
+  background: var(--violet);
+  color: var(--magnolia);
+  padding: clamp(24px, 3vw, 40px) clamp(16px, 2.5vw, 32px);
+  display: grid;
+  align-content: center;
+  gap: 32px;
+}
+.storyText {
+  max-width: 17em;
+  font-size: clamp(30px, 5.6vw, 92px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.hl {
+  color: var(--lilac);
+  font-style: italic;
+}
+
+/* ---------- concept (horizontal) ---------- */
+.concept {
+  height: 100svh;
+  overflow: hidden;
+  background: var(--violet);
+  color: var(--magnolia);
+}
+.track {
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+}
+.cIntro {
+  flex: 0 0 min(90vw, 1000px);
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  padding: 0 clamp(16px, 2.5vw, 32px);
+}
+.cIntro .bigHead {
+  color: var(--lilac);
+}
+.hint {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.cCard {
+  flex: 0 0 min(82vw, 560px);
+  margin: clamp(80px, 14vh, 140px) 16px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--lilac);
+  color: var(--violet);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cCard:nth-child(3) {
+  background: var(--magnolia);
+}
+.cCard:nth-child(4) {
+  background: var(--orchid);
+  color: var(--magnolia);
+}
+.cardNum {
+  font-size: clamp(56px, 8vw, 120px);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.cCard h3,
+.fCard h3 {
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 12px 0;
+}
+.cCard p,
+.fCard p {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.cAnswer {
+  flex: 0 0 min(94vw, 1100px);
+  margin-left: 24px;
+  padding: clamp(32px, 5vw, 72px);
+  background: var(--orchid);
+  color: var(--magnolia);
+  display: grid;
+  align-content: center;
+  gap: 28px;
+}
+.answerHead {
+  max-width: 12em;
+  font-size: clamp(32px, 5vw, 84px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.answerHead em {
+  color: var(--lilac);
+}
+.cAnswer ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.cAnswer li {
+  border-top: 1.5px solid var(--magnolia);
+  padding-top: 14px;
+}
+.cAnswer h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.cAnswer li p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ---------- founder (light, airy, stacking cards) ---------- */
+.founder {
+  background: var(--lilac);
+  color: var(--violet);
+  padding: clamp(96px, 14vw, 200px) clamp(16px, 2.5vw, 32px) 40vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.fLeft {
+  position: sticky;
+  top: 18vh;
+  display: grid;
+  gap: 24px;
+}
+.bigHeadLilac {
+  color: var(--orchid);
+  font-size: clamp(44px, 7.4vw, 130px);
+}
+.fRight {
+  display: grid;
+  gap: 24px;
+  padding-top: 8vh;
+}
+.lead {
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.25;
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+}
+.body {
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 500;
+  max-width: 34em;
+}
+.sign {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orchid);
+}
+.mail {
+  justify-self: start;
+  font-size: 16px;
+  font-weight: 700;
+  border-bottom: 1.5px solid currentColor;
+  transition: color 0.3s;
+}
+.mail:hover {
+  color: var(--orchid);
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 10vh;
+}
+.shot {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 3 / 4;
+  background: var(--magnolia);
+}
+.shotWide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.stack {
+  margin-top: 16vh;
+}
+.fCard {
+  position: sticky;
+  margin-bottom: 40vh;
+  padding: clamp(24px, 3vw, 40px);
+  min-height: 300px;
+  border-radius: 28px;
+  background: var(--magnolia);
+  box-shadow: 0 -10px 40px color-mix(in srgb, var(--violet) 12%, transparent);
+  transform-origin: center top;
+}
+.fCard:nth-child(2) {
+  background: var(--violet);
+  color: var(--magnolia);
+}
+.fCard:nth-child(3) {
+  background: var(--orchid);
+  color: var(--magnolia);
+}
+.fCard:nth-child(4) {
+  background: var(--magnolia);
+}
+
+/* ---------- journal (light list) ---------- */
+.journal {
+  background: var(--magnolia);
+  color: var(--violet);
+  padding: clamp(96px, 14vw, 200px) clamp(16px, 2.5vw, 32px);
+}
+.jHead {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(48px, 8vw, 112px);
+}
+.jHead .bigHead {
+  color: var(--orchid);
+}
+.jList {
+  list-style: none;
+  border-top: 1.5px solid var(--violet);
+}
+.jRow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 180px 80px;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-bottom: 1.5px solid var(--violet);
+  transition: padding 0.5s var(--ease), background 0.4s, color 0.4s;
+}
+.jRow:hover {
+  padding-left: 24px;
+  padding-right: 24px;
+  background: var(--violet);
+  color: var(--magnolia);
+}
+.jTitle {
+  font-size: clamp(22px, 3.6vw, 56px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.jTag,
+.jSoon {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.jSoon {
+  text-align: right;
+  color: var(--orchid);
+}
+.jRow:hover .jSoon {
+  color: var(--lilac);
+}
+
+/* ---------- your say (dark) ---------- */
+.say {
+  background: var(--violet);
+  color: var(--magnolia);
+  padding: clamp(96px, 14vw, 200px) clamp(16px, 2.5vw, 32px);
+  display: grid;
+  gap: 32px;
+}
+.sayHead {
+  color: var(--lilac);
+}
+.sayForm {
+  display: grid;
+  gap: 24px;
+  max-width: 760px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip,
+.chipOn {
+  border: 1.5px solid var(--magnolia);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.chip:hover {
+  background: color-mix(in srgb, var(--magnolia) 18%, transparent);
+}
+.chipOn {
+  background: var(--magnolia);
+  color: var(--violet);
+}
+.sayForm textarea {
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  color: var(--magnolia);
+  border: 0;
+  border-bottom: 1.5px solid var(--magnolia);
+  padding: 12px 0;
+  font: inherit;
+  font-size: 20px;
+}
+.sayForm textarea::placeholder {
+  color: color-mix(in srgb, var(--magnolia) 55%, transparent);
+}
+.sayForm textarea:focus {
+  outline: none;
+  border-bottom-color: var(--lilac);
+}
+.send {
+  justify-self: start;
+  background: var(--orchid);
+  color: var(--magnolia);
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.send:hover:not(:disabled) {
+  background: var(--magnolia);
+  color: var(--violet);
+}
+.send:disabled {
+  opacity: 0.6;
+}
+.thanks,
+.thanksLight {
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 800;
+  font-stretch: 112%;
+}
+.err,
+.errLight {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- early access (saturated) ---------- */
+.join {
+  position: relative;
+  min-height: 130svh;
+  background: var(--orchid);
+  color: var(--magnolia);
+  padding: clamp(96px, 12vw, 160px) clamp(16px, 2.5vw, 32px) 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 28px;
+}
+.joinHead {
+  color: var(--lilac);
+  font-size: clamp(56px, 13vw, 240px);
+}
+.joinForm {
+  align-self: end;
+  display: flex;
+  gap: 12px;
+  max-width: 720px;
+  width: 100%;
+}
+.joinForm input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--magnolia);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--magnolia);
+  padding: 18px 26px;
+  font: inherit;
+  font-size: 16px;
+}
+.joinForm input::placeholder {
+  color: color-mix(in srgb, var(--magnolia) 65%, transparent);
+}
+.joinForm input:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--magnolia) 14%, transparent);
+}
+.joinForm button {
+  border-radius: 999px;
+  background: var(--violet);
+  color: var(--magnolia);
+  padding: 0 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+.joinForm button:hover:not(:disabled) {
+  background: var(--magnolia);
+  color: var(--violet);
+}
+.thanksLight {
+  align-self: end;
+}
+.footer a {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.footer a:hover {
+  border-bottom-color: currentColor;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 0;
+  margin-top: 28px;
+  border-top: 1.5px solid color-mix(in srgb, var(--magnolia) 50%, transparent);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  .founder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fLeft {
+    position: static;
+  }
+  .cAnswer ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cAnswer {
+    padding: 24px;
+  }
+  .jRow {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .jTag,
+  .jSoon {
+    grid-column: 2;
+    text-align: left;
+  }
+  .joinForm {
+    flex-direction: column;
+  }
+  .joinForm button {
+    padding: 18px;
+  }
+}
