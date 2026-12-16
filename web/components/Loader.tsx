@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { tube } from "@/lib/tube";
 import s from "./loader.module.css";
@@ -9,13 +9,25 @@ import s from "./loader.module.css";
 // then lifts away and tells the hero to animate in.
 export default function Loader() {
   const root = useRef<HTMLDivElement>(null);
-  const [n, setN] = useState(0);
+  const cols = useRef<(HTMLSpanElement | null)[]>([]);
+  const bar = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.add("is-loading");
     const state = { v: 0 };
     let done = false;
+
+    // Odometer: each digit is a column of 0-9 that rolls. The ones roll continuously and the tens and
+    // hundreds nudge over just as the digit to their right wraps from 9 to 0.
+    const render = () => {
+      const v = state.v;
+      const lift = (x: number) => Math.floor(x) + gsap.parseEase("power3.inOut")(Math.min(Math.max((x % 1) - 0.82, 0) / 0.18, 1));
+      const pos = [lift(v / 100) % 10, lift(v / 10) % 10, v % 10];
+      pos.forEach((p, i) => cols.current[i] && gsap.set(cols.current[i], { yPercent: -p * 10 }));
+      if (bar.current) bar.current.style.transform = `scaleX(${v / 100})`;
+    };
+    render();
 
     const finish = () => {
       if (done) return;
@@ -26,27 +38,23 @@ export default function Loader() {
           if (root.current) root.current.style.display = "none";
         },
       });
-      tl.to(`.${s.inner}`, { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" })
+      tl.to(`.${s.inner}`, { opacity: 0, y: -20, duration: 0.4, ease: "power2.in", delay: 0.25 })
         .to(root.current, { yPercent: -100, duration: reduce ? 0.01 : 0.9, ease: "power4.inOut" }, "-=0.05")
         .add(() => dispatchEvent(new Event("loader-done")), "-=0.45");
     };
 
+    // a steady, eased climb to 92, then the last few numbers once the model is ready
     const run = gsap.to(state, {
-      v: 90,
-      duration: reduce ? 0.2 : 1.6,
-      ease: "power2.out",
-      onUpdate: () => setN(Math.round(state.v)),
+      v: 92,
+      duration: reduce ? 0.2 : 2.2,
+      ease: "power2.inOut",
+      onUpdate: render,
       onComplete: () => {
-        // wait for the model, then run the last stretch
+        const t0 = performance.now();
         const wait = () => {
-          if (!tube.loaded) return void setTimeout(wait, 50);
-          gsap.to(state, {
-            v: 100,
-            duration: 0.35,
-            ease: "none",
-            onUpdate: () => setN(Math.round(state.v)),
-            onComplete: finish,
-          });
+          // on a slow connection don't hold the page hostage: continue after 9s, the tube fades in when it arrives
+          if (!tube.loaded && performance.now() - t0 < 9000) return void setTimeout(wait, 50);
+          gsap.to(state, { v: 100, duration: 0.7, ease: "power3.out", onUpdate: render, onComplete: finish });
         };
         wait();
       },
@@ -62,10 +70,18 @@ export default function Loader() {
       <div className={s.inner}>
         <span className={s.brand}>MUSEAURA</span>
         <span className={s.count} aria-hidden>
-          {String(n).padStart(3, "0")}
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={s.digit}>
+              <span ref={(el) => void (cols.current[i] = el)} className={s.col}>
+                {Array.from({ length: 10 }, (_, d) => (
+                  <span key={d}>{d}</span>
+                ))}
+              </span>
+            </span>
+          ))}
         </span>
         <span className={s.bar} aria-hidden>
-          <span style={{ transform: `scaleX(${n / 100})` }} />
+          <span ref={bar} style={{ transform: "scaleX(0)" }} />
         </span>
       </div>
     </div>

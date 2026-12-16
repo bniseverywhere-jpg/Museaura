@@ -10,7 +10,7 @@ const POINTS = [
   "Student at the University of Delhi, across chemistry, computer science and entrepreneurship",
   "Selected for the NSRCEL Women Startup Program, IIM Bangalore",
   "Registered under Udyam / MSME",
-  "Learning from 15+ mentors and industry experts, and in touch with 100+ founders from the NSRCEL community",
+  "Learning from 15+ mentors, in regular interaction with industry experts, and in touch with 100+ founders from the NSRCEL community",
   "Building this MVP under expert supervision",
 ];
 

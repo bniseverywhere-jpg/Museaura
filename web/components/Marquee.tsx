@@ -19,6 +19,8 @@ export default function Marquee({ tone = "orchid" }: { tone?: "orchid" | "violet
       onUpdate: (self) => {
         gsap.to(tween, { timeScale: 1 + Math.min(Math.abs(self.getVelocity()) / 250, 6), duration: 0.2, overwrite: true });
         gsap.to(tween, { timeScale: 1, duration: 1, delay: 0.2, overwrite: false });
+        // the tape leans with the scroll and springs back
+        gsap.fromTo(root.current, { skewX: gsap.utils.clamp(-6, 6, self.getVelocity() / -400) }, { skewX: 0, duration: 1.2, ease: "elastic.out(1, 0.4)", overwrite: true });
       },
     });
   });

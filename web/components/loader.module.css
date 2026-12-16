@@ -28,6 +28,23 @@
   letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  display: flex;
+}
+.digit {
+  display: block;
+  height: 1em;
+  width: 0.62em;
+  overflow: hidden;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.col span {
+  display: block;
+  height: 1em;
+  text-align: center;
 }
 .bar {
   display: block;
