@@ -10,7 +10,6 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
-  style: ["normal", "italic"],
 });
 
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });

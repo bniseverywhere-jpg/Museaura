@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGsap } from "./useGsap";
 import s from "./sections.module.css";
 
-const TEXT = "Truth over trends  ✺  Made honestly  ✺  One gel for the eyes  ✺  ";
+const WORDS = ["Truth over trends", "Made honestly", "One gel for the eyes"];
 
 // Endless strip that speeds up with scroll velocity.
 export default function Marquee({ tone = "orchid" }: { tone?: "orchid" | "violet" }) {
@@ -25,9 +25,15 @@ export default function Marquee({ tone = "orchid" }: { tone?: "orchid" | "violet
   return (
     <div ref={root} className={`${s.marquee} ${tone === "violet" ? s.marqueeViolet : ""}`} aria-hidden>
       <div ref={track} className={s.marqueeTrack}>
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i}>{TEXT}</span>
-        ))}
+        {/* filled and outlined phrases alternate, joined by a small gel drop */}
+        {[0, 1, 2, 3].flatMap((r) =>
+          WORDS.map((w, i) => (
+            <span key={`${r}${i}`} className={(r * 3 + i) % 2 ? s.mqOutline : ""}>
+              {w}
+              <i className={s.mqDrop} />
+            </span>
+          )),
+        )}
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
 :root {
-  /* Lavender only. Light to deep: magnolia, lilac, orchid (soft), violet (mid), ink (text). */
-  --magnolia: #f4eefc;
-  --lilac: #e4d9f2;
-  --orchid: #c8b5f0;
-  --violet: #ab93e2;
-  --ink: #2f1b4d;
-  --bg: var(--magnolia);
+  /* Smoky iris family, light to deep: magnolia, dusty, lilac, orchid, violet, iris, ink (text). */
+  --magnolia: #f3f2f8;
+  --dusty: #e6e4ef; /* page background: pale smoky iris */
+  --lilac: #dcdae8;
+  --orchid: #c4c2d9;
+  --violet: #8c8aae;
+  --ink: #26233f;
+  --iris: #6f6d96; /* smoky iris: the Story section, the sign-up section, the heroes of the page */
+  --butter: #f2e4b4; /* soft complement to lavender, used sparingly */
+  --bg: var(--dusty);
   --fg: var(--ink);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -12,14 +12,31 @@
   cursor: default;
 }
 
-/* ---------- nav ---------- */
+/* ---------- nav: frosted glass, fixed to the top ---------- */
+.hero::before {
+  content: "";
+  grid-area: 1 / 1;
+  height: 52px;
+}
 .nav {
-  position: relative;
-  z-index: 5;
+  position: fixed;
+  z-index: 50;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(20px, 4vw, 56px);
+  gap: clamp(16px, 3vw, 44px);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 26px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--magnolia) 38%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 60%, transparent);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -33,17 +50,18 @@
 }
 .links {
   display: flex;
-  gap: clamp(16px, 3vw, 44px);
+  gap: clamp(16px, 2.4vw, 36px);
 }
 .pill {
-  border: 1.5px solid var(--fg);
+  background: var(--ink);
+  color: var(--magnolia);
   border-radius: 999px;
-  padding: 10px 18px;
+  padding: 12px 20px;
   transition: transform 0.4s var(--ease), background 0.3s, color 0.3s;
 }
 .pill:hover {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--butter);
+  color: var(--ink);
 }
 
 /* text roll micro-interaction */
@@ -81,10 +99,9 @@ a:hover .roll::after {
   padding: 0 clamp(8px, 1.5vw, 24px);
   font-weight: 900;
   font-stretch: 125%;
-  font-style: italic;
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: var(--violet);
+  color: var(--iris); /* deeper than the tube so the tube stands out */
   pointer-events: none;
   user-select: none;
 }
@@ -92,10 +109,11 @@ a:hover .roll::after {
   display: block;
   overflow: hidden;
   padding: 0.08em 0.1em;
-  font-size: clamp(64px, 12.6vw, 300px);
+  font-size: clamp(56px, 10.7vw, 255px);
 }
 .word i {
   display: block;
+  font-style: normal;
   transform: translateY(115%);
   transition: transform 1.3s var(--ease);
 }
@@ -133,13 +151,13 @@ a:hover .roll::after {
 .left {
   grid-area: 3 / 1;
   align-self: end;
-  max-width: 280px;
+  max-width: 340px;
   display: grid;
   gap: 12px;
   margin-bottom: 64px;
 }
 .copy {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.45;
   font-weight: 500;
 }
@@ -159,14 +177,14 @@ a:hover .roll::after {
   gap: 24px;
   padding-bottom: 8px;
   border-bottom: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   }
 .right dl div { transition: padding 0.4s var(--ease); }
 .right dl div:hover { padding-left: 8px; }
 .right dt {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.8;

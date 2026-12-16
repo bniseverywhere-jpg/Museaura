@@ -35,7 +35,6 @@ export default function EarlyAccess() {
 
   return (
     <section ref={root} id="join" className={s.join}>
-      <p className={s.mono}>07 — Early access</p>
       <h2 className={`${s.joinHead}`}>
         {["Be first", "to know."].map((l) => (
           <span key={l} className={s.line}>
@@ -61,13 +60,14 @@ export default function EarlyAccess() {
           </button>
         </form>
       )}
+      <p className={s.fine}>One note from us when early access opens, and nothing else. No spam, and you can leave whenever you like.</p>
       {state === "error" && <p className={s.errLight}>Please check your email and try again.</p>}
       <footer className={s.footer}>
         <span>MUSEAURA · Truth over trends</span>
         <span>
-          <a href="mailto:hello@museaura.in">hello@museaura.in</a>
+          Questions: <a href="mailto:hello@museaura.in">hello@museaura.in</a>
           {" · "}
-          <a href="mailto:nancy@museaura.in">nancy@museaura.in</a>
+          Write to the founder: <a href="mailto:nancy@museaura.in">nancy@museaura.in</a>
         </span>
       </footer>
     </section>

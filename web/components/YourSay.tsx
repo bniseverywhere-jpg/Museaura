@@ -45,7 +45,6 @@ export default function YourSay() {
 
   return (
     <section ref={root} id="say" className={s.say}>
-      <p className={s.mono}>06 — Your say</p>
       <h2 className={`${s.bigHead} ${s.sayHead}`}>
         {["What should", "we get right?"].map((l) => (
           <span key={l} className={s.line}>

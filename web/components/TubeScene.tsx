@@ -19,14 +19,14 @@ export default function TubeScene() {
     const el = host.current!;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.9;
+    renderer.toneMapping = THREE.NoToneMapping; // keep the texture's lavender true
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    const key = new THREE.DirectionalLight(0xfff0e0, 1.2);
+    scene.environmentIntensity = 0.54; // scene-level: material.envMapIntensity is ignored for scene.environment
+    const key = new THREE.DirectionalLight(0xffffff, 0.34);
     key.position.set(2, 3, 4);
     scene.add(key);
 
@@ -60,8 +60,13 @@ export default function TubeScene() {
       m.traverse((o) => {
         const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (mat) {
-          mat.envMapIntensity = 0.5; // keep the lavender from washing out to white
-          mat.color.set(0xdccdf2); // soft matte lavender, matched to the product photo
+          // no metal; a soft sheen only
+          mat.metalness = 0;
+          mat.roughness = 1; // fully matte, like the product photo
+          mat.metalnessMap = null;
+          mat.roughnessMap = null;
+          if (mat.map) mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); // keeps the thin lettering crisp
+          mat.color.set(0xffffff); // the texture is the brand lavender; light level is tuned so the body renders at #decbe9
         }
       });
       lean.add(m);
@@ -130,7 +135,7 @@ export default function TubeScene() {
     <div
       ref={host}
       aria-hidden
-      style={{ position: "fixed", inset: 0, zIndex: 3, pointerEvents: "none", opacity: 0 }}
+      style={{ position: "fixed", inset: 0, zIndex: 3, pointerEvents: "none", opacity: 0, filter: "drop-shadow(0 22px 26px rgba(70, 40, 110, 0.22))" }}
     />
   );
 }

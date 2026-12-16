@@ -26,12 +26,11 @@ export default function TubeScroll() {
       const a = clamp(1 - story.getBoundingClientRect().top / vh); // hero -> corner
       const fade = clamp((0.9 * vh - founder.getBoundingClientRect().top) / (0.5 * vh)); // leaves at founder
       const j = clamp((vh - join.getBoundingClientRect().top) / (0.75 * vh)); // returns large at the end
-      tube.x = j > 0 ? lerp(0.8, 0, j) : 0.8 * a;
+      tube.x = j > 0 ? lerp(0.8, 0.62, j) : 0.01 + 0.79 * a;
       tube.y = j > 0 ? lerp(-0.62, 0.14, j) : -0.62 * a;
-      tube.s = j > 0 ? lerp(0.3, 0.72, j) : lerp(1, 0.3, a);
+      tube.s = j > 0 ? lerp(0.3, 0.6, j) : lerp(1, 0.3, a);
       tube.o = Math.max(1 - fade, j);
-      const max = document.documentElement.scrollHeight - vh;
-      tube.rot = (max > 0 ? scrollY / max : 0) * Math.PI * 10;
+      tube.rot = Math.sin(scrollY / 700) * 0.2; // a gentle sway, no spinning
     };
     gsap.ticker.add(update);
     return () => gsap.ticker.remove(update);

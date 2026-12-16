@@ -26,7 +26,6 @@
   font-size: clamp(44px, 9vw, 160px);
   font-weight: 900;
   font-stretch: 125%;
-  font-style: italic;
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
@@ -46,43 +45,34 @@
   font-size: clamp(28px, 5vw, 72px);
   font-weight: 900;
   font-stretch: 125%;
-  font-style: italic;
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 .marqueeTrack span {
-  padding-right: 0.5em;
+  display: inline-flex;
+  align-items: center;
 }
-
-/* ---------- story (dark, pinned) ---------- */
-.story {
-  min-height: 100svh;
-  background: var(--violet);
-  color: var(--ink);
-  padding: clamp(24px, 3vw, 40px) clamp(16px, 2.5vw, 32px);
-  display: grid;
-  align-content: center;
-  gap: 32px;
+.mqOutline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
 }
-.storyText {
-  max-width: 17em;
-  font-size: clamp(30px, 5.6vw, 92px);
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-.hl {
-  color: var(--magnolia);
-  font-style: italic;
+.mqDrop {
+  display: inline-block;
+  width: 0.34em;
+  height: 0.34em;
+  margin: 0 0.7em;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: var(--butter);
+  border: 2px solid var(--ink);
 }
 
 /* ---------- concept (horizontal) ---------- */
 .concept {
   height: 100svh;
   overflow: hidden;
-  background: var(--violet);
-  color: var(--ink);
+  background: var(--iris);
+  color: var(--magnolia);
 }
 .track {
   height: 100%;
@@ -100,36 +90,52 @@
 .cIntro .bigHead {
   color: var(--magnolia);
 }
-.hint {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
 .cCard {
   flex: 0 0 min(82vw, 560px);
-  margin: clamp(80px, 14vh, 140px) 16px;
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: 28px;
-  background: var(--lilac);
+  margin: clamp(72px, 12vh, 120px) 16px;
+  padding: clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) clamp(24px, 2.4vw, 36px);
+  border-radius: 12px;
+  /* matte glass */
+  background: color-mix(in srgb, var(--lilac) 58%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 22px;
 }
-.cCard:nth-child(3) {
-  background: var(--magnolia);
+.cPhoto {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
 }
-.cCard:nth-child(4) {
-  background: var(--orchid);
+.cPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s var(--ease);
+}
+.cCard:hover .cPhoto img {
+  transform: scale(1.05);
+}
+.cText {
+  display: grid;
+  gap: 6px;
+  padding: 0 clamp(8px, 1vw, 14px);
+}
+.cIntro .lede {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+  max-width: 28em;
+  font-weight: 500;
 }
 .cardNum {
-  font-size: clamp(56px, 8vw, 120px);
+  font-size: clamp(40px, 4.6vw, 72px);
   font-weight: 900;
   font-stretch: 125%;
-  font-style: italic;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -152,25 +158,30 @@
   flex: 0 0 min(94vw, 1100px);
   margin-left: 24px;
   padding: clamp(32px, 5vw, 72px);
-  background: var(--orchid);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--lilac) 70%, transparent) 0%, color-mix(in srgb, var(--lilac) 35%, transparent) 45%, transparent 75%),
+    url("/images/product-wide.webp") right center / cover no-repeat,
+    var(--orchid);
   color: var(--ink);
   display: grid;
   align-content: center;
   gap: 28px;
 }
 .answerHead {
-  max-width: 12em;
-  font-size: clamp(32px, 5vw, 84px);
+  max-width: 9em;
+  font-size: clamp(30px, 4.2vw, 70px);
   font-weight: 800;
   font-stretch: 112%;
   line-height: 1;
   letter-spacing: -0.03em;
 }
-.answerHead em {
-  color: var(--magnolia);
+.answerAccent {
+  font-style: normal;
+  color: var(--iris);
 }
 .cAnswer ul {
   list-style: none;
+  max-width: 50%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
@@ -189,104 +200,114 @@
   line-height: 1.45;
 }
 
-/* ---------- founder (light, airy, stacking cards) ---------- */
+/* ---------- founder: one photograph, one frosted-glass card ---------- */
 .founder {
   background: var(--lilac);
-  color: var(--ink);
-  padding: clamp(96px, 14vw, 200px) clamp(16px, 2.5vw, 32px) 40vh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: start;
+  padding: clamp(72px, 10vw, 140px) clamp(12px, 2vw, 28px);
 }
-.fLeft {
-  position: sticky;
-  top: 18vh;
-  display: grid;
-  gap: 24px;
-}
-.bigHeadLilac {
-  color: var(--violet);
-  font-size: clamp(44px, 7.4vw, 130px);
-}
-.fRight {
-  display: grid;
-  gap: 24px;
-  padding-top: 8vh;
-}
-.lead {
-  font-size: clamp(22px, 2.2vw, 32px);
-  line-height: 1.25;
-  font-weight: 700;
-  font-stretch: 108%;
-  letter-spacing: -0.01em;
-}
-.body {
-  font-size: 17px;
-  line-height: 1.55;
-  font-weight: 500;
-  max-width: 34em;
-}
-.sign {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.mail {
-  justify-self: start;
-  font-size: 16px;
-  font-weight: 700;
-  border-bottom: 1.5px solid currentColor;
-  transition: color 0.3s;
-}
-.mail:hover {
-  color: var(--violet);
-}
-.shots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 10vh;
-}
-.shot {
+.fStage {
+  position: relative;
   overflow: hidden;
-  border-radius: 24px;
-  aspect-ratio: 3 / 4;
-  background: var(--magnolia);
+  border-radius: 14px;
+  aspect-ratio: 16 / 9; /* the photo's own shape, so nothing is cropped away */
+  display: grid;
+  align-items: end;
+  justify-items: end;
+  padding: clamp(14px, 2.4vw, 36px);
+  isolation: isolate;
 }
-.shotWide {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-.shot img {
+.fImg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  z-index: -1;
 }
-.stack {
-  margin-top: 16vh;
+.fGlass {
+  width: min(500px, 100%);
+  padding: clamp(20px, 2.4vw, 34px);
+  border-radius: 12px;
+  /* matte glass: translucent and frosted, with no highlight or shine */
+  background: color-mix(in srgb, var(--magnolia) 46%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--ink) 18%, transparent);
+  color: var(--ink);
+  display: grid;
+  gap: 14px;
 }
-.fCard {
-  position: sticky;
-  margin-bottom: 40vh;
-  padding: clamp(24px, 3vw, 40px);
-  min-height: 300px;
-  border-radius: 28px;
-  background: var(--magnolia);
-  box-shadow: 0 -10px 40px color-mix(in srgb, var(--ink) 12%, transparent);
-  transform-origin: center top;
+.fHead {
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
-.fCard:nth-child(2) {
-  background: var(--violet);
+.fLead {
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 500;
 }
-.fCard:nth-child(3) {
-  background: var(--orchid);
+.fList {
+  list-style: none;
+  display: grid;
+  gap: 10px;
 }
-.fCard:nth-child(4) {
-  background: var(--magnolia);
+.fList li {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fList li::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: var(--iris);
+}
+.fName {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 800;
+  font-stretch: 112%;
+}
+.fLinks {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fLinks a {
+  border-bottom: 1.5px solid currentColor;
+  transition: color 0.3s;
+}
+.fLinks a:hover {
+  color: var(--iris);
+}
+@media (max-width: 800px) {
+  .fStage {
+    aspect-ratio: auto;
+    display: block;
+    padding: 0;
+    background: var(--magnolia);
+  }
+  .fImg {
+    position: static;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    z-index: 0;
+  }
+  .fGlass {
+    width: 100%;
+    border-radius: 0;
+    background: var(--magnolia);
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+  }
 }
 
 /* ---------- journal (light list) ---------- */
@@ -301,7 +322,7 @@
   margin-bottom: clamp(48px, 8vw, 112px);
 }
 .jHead .bigHead {
-  color: var(--violet);
+  color: var(--iris);
 }
 .jList {
   list-style: none;
@@ -309,7 +330,7 @@
 }
 .jRow {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 180px 80px;
+  grid-template-columns: minmax(0, 1fr) 180px 80px;
   gap: 24px;
   align-items: center;
   padding: clamp(24px, 3vw, 40px) 0;
@@ -319,7 +340,8 @@
 .jRow:hover {
   padding-left: 24px;
   padding-right: 24px;
-  background: var(--violet);
+  background: var(--iris);
+  color: var(--magnolia);
 }
 .jTitle {
   font-size: clamp(22px, 3.6vw, 56px);
@@ -337,16 +359,16 @@
 }
 .jSoon {
   text-align: right;
-  color: var(--violet);
+  color: var(--iris);
 }
 .jRow:hover .jSoon {
-  color: var(--ink);
+  color: var(--butter);
 }
 
 /* ---------- your say (dark) ---------- */
 .say {
-  background: var(--violet);
-  color: var(--ink);
+  background: var(--iris);
+  color: var(--magnolia);
   padding: clamp(96px, 14vw, 200px) clamp(16px, 2.5vw, 32px);
   display: grid;
   gap: 32px;
@@ -366,7 +388,7 @@
 }
 .chip,
 .chipOn {
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--magnolia);
   border-radius: 999px;
   padding: 10px 18px;
   font-size: 13px;
@@ -376,25 +398,25 @@
   transition: background 0.3s, color 0.3s;
 }
 .chip:hover {
-  background: color-mix(in srgb, var(--magnolia) 45%, transparent);
+  background: color-mix(in srgb, var(--magnolia) 18%, transparent);
 }
 .chipOn {
-  background: var(--ink);
-  color: var(--magnolia);
+  background: var(--magnolia);
+  color: var(--ink);
 }
 .sayForm textarea {
   width: 100%;
   resize: vertical;
   background: transparent;
-  color: var(--ink);
+  color: var(--magnolia);
   border: 0;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--magnolia);
   padding: 12px 0;
   font: inherit;
   font-size: 20px;
 }
 .sayForm textarea::placeholder {
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: color-mix(in srgb, var(--magnolia) 60%, transparent);
 }
 .sayForm textarea:focus {
   outline: none;
@@ -402,8 +424,8 @@
 }
 .send {
   justify-self: start;
-  background: var(--ink);
-  color: var(--magnolia);
+  background: var(--magnolia);
+  color: var(--ink);
   border-radius: 999px;
   padding: 16px 28px;
   font-size: 13px;
@@ -413,13 +435,19 @@
   transition: background 0.3s, color 0.3s;
 }
 .send:hover:not(:disabled) {
-  background: var(--magnolia);
+  background: var(--butter);
   color: var(--ink);
 }
 .send:disabled {
   opacity: 0.6;
 }
 .thanks,
+.fine {
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
 .thanksLight {
   font-size: clamp(22px, 3vw, 40px);
   font-weight: 800;
@@ -435,8 +463,8 @@
 .join {
   position: relative;
   min-height: 130svh;
-  background: var(--orchid);
-  color: var(--ink);
+  background: var(--iris);
+  color: var(--magnolia);
   padding: clamp(96px, 12vw, 160px) clamp(16px, 2.5vw, 32px) 0;
   display: grid;
   grid-template-rows: auto auto 1fr auto auto;
@@ -530,6 +558,9 @@
   align-self: end;
 }
 .footer a {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 13px;
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s;
 }
@@ -543,7 +574,7 @@
   gap: 16px;
   padding: 32px 0;
   margin-top: 28px;
-  border-top: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-top: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -564,6 +595,11 @@
   }
   .cAnswer {
     padding: 24px;
+    /* on a narrow screen the photo sits behind the text, so lay a soft panel over it */
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--lilac) 88%, transparent) 0%, color-mix(in srgb, var(--lilac) 70%, transparent) 60%, color-mix(in srgb, var(--lilac) 30%, transparent) 100%),
+      url("/images/product-wide.webp") 70% center / cover no-repeat,
+      var(--orchid);
   }
   .jRow {
     grid-template-columns: 32px minmax(0, 1fr);
@@ -575,7 +611,7 @@
     text-align: left;
   }
   .joinForm {
-    border-radius: 28px;
+    border-radius: 12px;
     flex-direction: column;
     align-items: stretch;
   }

@@ -29,7 +29,6 @@ export default function Journal() {
   return (
     <section ref={root} id="journal" className={s.journal}>
       <div className={s.jHead}>
-        <p className={s.mono}>05 — Journal</p>
         <h2 className={s.bigHead}>
           Behind the
           <br />
@@ -37,9 +36,8 @@ export default function Journal() {
         </h2>
       </div>
       <ul className={s.jList}>
-        {ENTRIES.map(([tag, title], i) => (
+        {ENTRIES.map(([tag, title]) => (
           <li key={title} className={s.jRow} data-hot>
-            <span className={s.num}>0{i + 1}</span>
             <span className={s.jTitle}>{title}</span>
             <span className={s.jTag}>{tag}</span>
             <span className={s.jSoon}>Soon</span>

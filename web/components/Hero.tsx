@@ -100,7 +100,6 @@ export default function Hero() {
       ))}
 
       <aside className={s.left}>
-        <p className={s.mono}>01 — Hydration Eye Gel</p>
         <p className={s.copy}>Truth over trends. A hydrogel for the skin around your eyes, made with nothing to hide.</p>
       </aside>
 
@@ -113,8 +112,6 @@ export default function Hero() {
       </aside>
 
       <footer className={s.foot}>
-        <span className={s.mono}>Scroll</span>
-        <span className={s.line} aria-hidden />
         <a href="#join" className={s.cta} onPointerMove={magnet} onPointerLeave={unmagnet}>
           <Roll>Join the list</Roll>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>

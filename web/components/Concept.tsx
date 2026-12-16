@@ -11,6 +11,11 @@ const PROBLEMS = [
   ["Too many steps", "Treating every concern usually means layering several products. It takes time, costs more, and is hard to keep up."],
   ["Too little honesty", "Most of us buy on trends and big claims, without knowing what is in the product, how it works, or how long results really take."],
 ];
+const PHOTOS = [
+  ["/images/lab-beakers.webp", "Borosilicate beakers of clear liquid on a lab bench"],
+  ["/images/lab-powders.webp", "Ingredients weighed out on butter paper and watch glasses"],
+  ["/images/lab-glassware.webp", "A tray of clear laboratory glassware"],
+];
 const PROMISES = [
   ["Researched", "Developed through lab research, with the active ingredients chosen to work together."],
   ["Simple", "One multifunctional hydrogel. One step, made for the eye area."],
@@ -24,38 +29,71 @@ export default function Concept() {
   useGsap(root, () => {
     gsap.registerPlugin(ScrollTrigger);
     const dist = () => track.current!.scrollWidth - innerWidth;
-    gsap.to(track.current, {
+    const tween = gsap.to(track.current, {
       x: () => -dist(),
       ease: "none",
-      scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${dist()}`, scrub: 0.8, pin: true, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: root.current,
+        start: "top top",
+        end: () => `+=${dist()}`,
+        scrub: 0.8,
+        pin: true,
+        invalidateOnRefresh: true,
+        // the cards sway with the scroll speed and settle back with a spring
+        onUpdate: (self) => {
+          const v = gsap.utils.clamp(-7, 7, self.getVelocity() / -260);
+          sway.forEach((q, i) => q(v * (i % 2 ? 1 : 0.7)));
+        },
+      },
     });
+    const cards = gsap.utils.toArray<HTMLElement>(`.${s.cCard}`);
+    const sway = cards.map((c) => gsap.quickTo(c, "rotation", { duration: 1.1, ease: "elastic.out(1, 0.35)" }));
+    sway.forEach((q) => q(0));
+
+    // text and photos spring in as each card slides into view
+    const at = (trigger: Element) => ({ trigger, containerAnimation: tween, start: "left 85%", toggleActions: "play none none reverse" });
+    cards.forEach((c) => {
+      gsap.from(c, { y: 60, opacity: 0, duration: 0.9, ease: "back.out(1.6)", scrollTrigger: at(c) });
+      const photo = c.querySelector("img");
+      if (photo) gsap.from(photo, { scale: 1.3, duration: 1.4, ease: "power3.out", scrollTrigger: at(c) });
+      gsap.from(c.querySelectorAll("h3, p"), { y: 34, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.15, ease: "back.out(1.8)", scrollTrigger: at(c) });
+    });
+    // the last panel does something different: the headline is wiped in, then the promises slide in one by one
+    const ans = root.current!.querySelector<HTMLElement>(`.${s.cAnswer}`)!;
+    const at2 = at(ans);
+    gsap.from(ans.querySelector("h2"), { clipPath: "inset(0 100% 0 0)", x: -30, duration: 1.3, ease: "power3.inOut", scrollTrigger: at2 });
+    gsap.from(ans.querySelectorAll("li"), { x: -60, opacity: 0, duration: 0.9, stagger: 0.18, delay: 0.7, ease: "power3.out", scrollTrigger: at2 });
+    const intro = root.current!.querySelector(`.${s.cIntro}`)!;
+    gsap.from(intro.children, { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "back.out(1.6)", delay: 0.2 });
   });
   return (
     <section ref={root} id="concept" className={s.concept}>
       <div ref={track} className={s.track}>
         <div className={s.cIntro}>
-          <p className={s.mono}>03 — The concept</p>
           <h2 className={s.bigHead}>
             Why eye care.
             <br />
             Why this gel.
           </h2>
-          <p className={s.hint}>Keep scrolling →</p>
+          <p className={s.lede}>
+            The skin around your eyes shows a long day first. So we started there, in the lab, with one question: what does it really need?
+          </p>
         </div>
         {PROBLEMS.map(([t, d], i) => (
           <article key={t} className={s.cCard}>
-            <span className={s.cardNum}>0{i + 1}</span>
-            <div>
-              <p className={s.mono}>The problem</p>
+            <div className={s.cPhoto}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={PHOTOS[i][0]} alt={PHOTOS[i][1]} loading="lazy" />
+            </div>
+            <div className={s.cText}>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>
           </article>
         ))}
         <div className={s.cAnswer}>
-          <p className={s.mono}>The answer</p>
           <h2 className={s.answerHead}>
-            One gel for the eyes, <em>honestly explained.</em>
+            One gel for the eyes, <span className={s.answerAccent}>honestly explained.</span>
           </h2>
           <ul>
             {PROMISES.map(([t, d]) => (

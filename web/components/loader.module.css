@@ -17,7 +17,7 @@
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 900;
   font-stretch: 125%;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: 0.04em;
   color: var(--magnolia);
 }
