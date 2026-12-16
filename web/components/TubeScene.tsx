@@ -61,7 +61,7 @@ export default function TubeScene() {
         const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (mat) {
           mat.envMapIntensity = 0.5; // keep the lavender from washing out to white
-          mat.color.set(0xcfa8f0); // tint the near-white texture towards the brand lavender
+          mat.color.set(0xdccdf2); // soft matte lavender, matched to the product photo
         }
       });
       lean.add(m);
