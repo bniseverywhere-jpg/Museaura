@@ -84,7 +84,7 @@ a:hover .roll::after {
   font-style: italic;
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: color-mix(in srgb, var(--lilac) 55%, var(--orchid));
+  color: var(--violet);
   pointer-events: none;
   user-select: none;
 }
@@ -207,8 +207,8 @@ a:hover .roll::after {
   transition: transform 0.4s var(--ease), background 0.3s, color 0.3s;
 }
 .cta:hover {
-  background: var(--orchid);
-  color: var(--bg);
+  background: var(--violet);
+  color: var(--ink);
 }
 
 /* ---------- responsive ---------- */

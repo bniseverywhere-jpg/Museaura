@@ -1,10 +1,12 @@
 :root {
-  --violet: #44085c; /* Deep Violet */
-  --orchid: #8c30b4; /* Orchid */
-  --lilac: #efc9ff; /* Lilac */
-  --magnolia: #f3ebfe; /* Magnolia */
+  /* Lavender only. Light to deep: magnolia, lilac, orchid (soft), violet (mid), ink (text). */
+  --magnolia: #f4eefc;
+  --lilac: #e4d9f2;
+  --orchid: #c8b5f0;
+  --violet: #ab93e2;
+  --ink: #2f1b4d;
   --bg: var(--magnolia);
-  --fg: var(--violet);
+  --fg: var(--ink);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -43,7 +45,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--orchid);
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -66,4 +68,32 @@ button {
 
 html.is-loading {
   overflow: hidden;
+}
+
+/* Never scroll sideways. `clip` (not hidden) keeps sticky and pinned sections working. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Slim lavender scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) var(--lilac);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 0;
+}
+::-webkit-scrollbar-track {
+  background: var(--lilac);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--violet);
+  border-radius: 999px;
+  border: 2px solid var(--lilac);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
 }
