@@ -241,12 +241,9 @@ a:hover .roll::after {
     row-gap: 18px;
     padding-bottom: 28px;
   }
-  .words {
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 92px 0 258px; /* clear of the nav above and the info block below; */ /* MUSE high, AURA low: the tube sits in the gap between them */
-  }
-  .word { font-size: clamp(56px, 24vw, 300px); }
+  /* as on laptop: MUSE and AURA either side of the tube. The padding is the space the tube fills. */
+  .words { padding: 66px 6px 232px; }
+  .word { font-size: clamp(30px, 8.8vw, 76px); padding-inline: 0; }
   .left { grid-area: 3 / 1; max-width: none; margin: 0; }
   .copy { font-size: 16px; line-height: 1.5; text-align: center; max-width: 30em; margin-inline: auto; }
   /* the spec list becomes a tidy three-column strip */
@@ -263,7 +260,8 @@ a:hover .roll::after {
   .right dt { font-size: 10px; }
   .foot { grid-area: 5 / 1; justify-content: stretch; }
   .foot .mono, .line { display: none; }
-  .cta { width: 100%; justify-content: center; padding: 18px 26px; }
+  .foot { justify-content: center; }
+  .cta { justify-content: center; padding: 14px 26px; font-size: 11.5px; } /* smaller, so the tube leads */
 }
 
 .pill, .cta { white-space: nowrap; }
@@ -293,5 +291,10 @@ a:hover .roll::after {
   50% { translate: 0 -10px; }
 }
 @media (max-width: 800px) {
-  .tag { display: none; } /* they collided with the big words on a phone */
+  /* floating labels in the open space either side of the leaning tube */
+  .tag { font-size: 10px; padding: 6px 11px; letter-spacing: 0.08em; }
+  .tag0 { left: 4%; top: 22%; }
+  .tag1 { right: 4%; top: 27%; } /* well clear of AURA */
+  .tag2 { left: 4%; top: 46%; bottom: auto; }
+  .tag3 { right: 3%; top: 54%; bottom: auto; }
 }

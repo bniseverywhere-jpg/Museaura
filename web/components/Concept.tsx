@@ -60,19 +60,6 @@ export default function Concept() {
       if (photo) gsap.from(photo, { scale: 1.3, duration: 1.4, ease: "power3.out", scrollTrigger: at(c) });
       gsap.from(c.querySelectorAll("h3, p"), { y: 34, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.15, ease: "back.out(1.8)", scrollTrigger: at(c) });
     });
-    // inside each problem card the sentence fills in word by word as the card slides across, and the title opens up
-    cards.forEach((c) => {
-      const p = c.querySelector("p");
-      const h = c.querySelector("h3");
-      if (p && !p.dataset.split) {
-        p.dataset.split = "1";
-        const words = (p.textContent ?? "").split(/\s+/).filter(Boolean);
-        p.textContent = "";
-        const spans = words.map((w) => { const sp = document.createElement("span"); sp.textContent = w + " "; p.append(sp); return sp; });
-        gsap.fromTo(spans, { opacity: 0.2 }, { opacity: 1, stagger: 0.06, ease: "none", scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 88%", end: "left 30%", scrub: 0.4 } });
-      }
-      if (h) gsap.fromTo(h, { letterSpacing: "0.12em" }, { letterSpacing: "0em", ease: "none", scrollTrigger: { trigger: c, containerAnimation: tween, start: "left 92%", end: "left 45%", scrub: 0.4 } });
-    });
     // the last panel does something different: the headline is wiped in, then the promises slide in one by one
     const ans = root.current!.querySelector<HTMLElement>(`.${s.cAnswer}`)!;
     const at2 = at(ans);
@@ -80,7 +67,8 @@ export default function Concept() {
     // while the panel is held, the three promises rise in one after another as you scroll
     const lis = ans.querySelectorAll("li");
     const lit = gsap.timeline({ scrollTrigger: { start: () => pin.start + dist() * 0.97, end: () => pin.end, scrub: 0.6, invalidateOnRefresh: true } });
-    lit.fromTo(lis, { y: 70, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 1, stagger: 0.9, ease: "back.out(1.4)" });
+    gsap.set(lis, { y: 70, opacity: 0, scale: 0.94 }); // hide all three first: a staggered fromTo only hid the first one
+    lit.to(lis, { y: 0, opacity: 1, scale: 1, duration: 1, stagger: 0.9, ease: "back.out(1.4)" });
     const intro = root.current!.querySelector(`.${s.cIntro}`)!;
     gsap.from(intro.children, { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "back.out(1.6)", delay: 0.2 });
   });

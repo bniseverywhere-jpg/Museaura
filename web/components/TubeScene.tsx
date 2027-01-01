@@ -18,7 +18,7 @@ export default function TubeScene() {
   useEffect(() => {
     const el = host.current!;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); // sharp phone screens are 3x, and the tube is large there
     renderer.toneMapping = THREE.NoToneMapping; // keep the texture's lavender true
     el.appendChild(renderer.domElement);
 

@@ -70,7 +70,7 @@
 /* ---------- concept (horizontal) ---------- */
 .concept {
   height: 100svh;
-  overflow: hidden;
+  overflow: clip; /* "hidden" can still be dragged sideways, which showed a bare strip beside the last panel */
   background: var(--iris);
   color: var(--magnolia);
 }
@@ -123,8 +123,13 @@
 }
 .cText {
   display: grid;
+  align-content: start;
+  min-height: 150px; /* same text block on every card, so every photo is framed the same */
   gap: 6px;
   padding: 0 clamp(8px, 1vw, 14px);
+}
+.cCard h3 {
+  white-space: nowrap;
 }
 .cIntro .lede {
   font-size: clamp(17px, 1.5vw, 22px);
@@ -153,6 +158,20 @@
   font-size: 16px;
   line-height: 1.5;
   font-weight: 500;
+}
+@media (min-width: 801px) {
+  /* all three problem cards in view together, as the founder prefers */
+  .cCard { flex-basis: min(29vw, 560px); }
+  .cCard h3 { font-size: clamp(20px, 1.75vw, 36px); }
+  .cCard p { font-size: clamp(14px, 0.85vw, 16px); }
+}
+@media (max-width: 800px) {
+  /* every card the same: 4:3 photo (little cropped), title on one line */
+  .cCard { flex-basis: 88vw; align-self: center; margin-block: 0; }
+  .cPhoto { flex: none; aspect-ratio: 4 / 3; }
+  .cText { min-height: 210px; }
+  .cCard h3 { font-size: min(5.4vw, 24px); font-stretch: 100%; }
+  .cCard p { font-size: 17px; }
 }
 .cAnswer {
   flex: 0 0 min(94vw, 1100px);
@@ -202,6 +221,17 @@
 .cAnswer li p {
   font-size: 15px;
   line-height: 1.45;
+}
+@media (min-width: 801px) { /* the three points as rows: side by side they were too thin to read */
+  .cAnswer ul { max-width: 42%; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cAnswer li { padding-top: 10px; }
+  .cAnswer h3 { margin-bottom: 4px; }
+}
+@media (min-width: 801px) and (max-height: 700px) { /* short laptop screens: keep the heading clear of the menu */
+  .cAnswer .answerHead { font-size: 46px; }
+  .cAnswer { padding-top: 88px; padding-bottom: 24px; }
+  .cAnswerCard { gap: 18px; }
+  .cAnswer ul { gap: 8px; }
 }
 
 /* ---------- founder: one photograph, one frosted-glass card ---------- */
@@ -614,35 +644,23 @@
     gap: 14px;
   }
   .cAnswer {
-    /* the whole photograph is shown clear as a band under the header, the same photograph continues soft behind the glass card, and the panel runs edge to edge */
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+    /* the photograph fills everything between the header and the card, framed like the card */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin-left: 0;
     flex-basis: 100vw;
-    padding: 12px;
-    align-content: end;
+    padding: 70px 12px 12px;
     background: var(--lilac);
   }
-  .cAnswer::before,
   .cAnswer::after {
     content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: -1;
-    background: url("/images/product-wide.webp") center / cover no-repeat;
-  }
-  .cAnswer::before {
-    inset: -30px;
-    left: -30px;
-    right: -30px;
-    filter: blur(22px) saturate(1.1);
-  }
-  .cAnswer::after {
-    top: 64px;
-    aspect-ratio: 1672 / 941;
-    background-size: 100% 100%;
+    order: -1;
+    flex: 1;
+    min-height: 0;
+    border-radius: 20px;
+    /* full photo height, held to its right side: the whole tube shows, about mid-frame */
+    background: url("/images/product-wide.webp") right center / auto 100% no-repeat;
   }
   .cAnswerCard {
     padding: 18px 16px;
@@ -663,8 +681,12 @@
     background: color-mix(in srgb, #fff 30%, transparent);
     border: 1px solid color-mix(in srgb, #fff 45%, transparent);
   }
-  .cAnswer li p { font-size: 13.5px; line-height: 1.4; }
+  .cAnswer li p { font-size: 14px; line-height: 1.4; }
   .cAnswer li h3 { font-size: 17px; margin-bottom: 4px; }
+  @media (max-height: 740px) { /* short phones: a tighter card, so the tube keeps its room */
+    .cAnswer li { padding: 6px 12px; }
+    .cAnswer li p { font-size: 13px; line-height: 1.3; }
+  }
   .join {
     min-height: auto;
     padding-top: 110px;

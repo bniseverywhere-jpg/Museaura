@@ -8,7 +8,31 @@ export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!matchMedia("(pointer: fine)").matches) return;
+    if (!matchMedia("(pointer: fine)").matches) {
+      // touch screens have no hover: whatever is under the finger grows instead (.tap-on in globals.css)
+      let held: Element | null = null;
+      let timer = 0;
+      const release = () => {
+        const el = held;
+        timer = window.setTimeout(() => el?.classList.remove("tap-on"), 220); // long enough to see on a quick tap
+      };
+      const press = (e: PointerEvent) => {
+        clearTimeout(timer);
+        held?.classList.remove("tap-on");
+        const t = e.target as Element;
+        held = t.closest?.('[class*="cCard"]') ?? t.closest?.('a,button,p,h2,h3,li,dt,dd,label,[data-text],[class*="hero_word__"],[class*="hero_tag"]') ?? null;
+        held?.classList.add("tap-on");
+      };
+      addEventListener("pointerdown", press);
+      addEventListener("pointerup", release);
+      addEventListener("pointercancel", release);
+      return () => {
+        clearTimeout(timer);
+        removeEventListener("pointerdown", press);
+        removeEventListener("pointerup", release);
+        removeEventListener("pointercancel", release);
+      };
+    }
     document.documentElement.classList.add("has-cursor");
     let x = 0, y = 0, dx = 0, dy = 0, raf = 0;
     const hot = { link: false, tube: false, text: false };

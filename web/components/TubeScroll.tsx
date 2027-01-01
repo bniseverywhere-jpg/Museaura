@@ -14,16 +14,18 @@ export default function TubeScroll() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let story: Element | null = null;
-    let founder: Element | null = null;
     let join: Element | null = null;
-    let gap = { y: 0.18, s: 0.6 }; // phone only: where the empty space between MUSE and AURA is, and how big the tube may be there
+    let gap = { y: 0.18, s: 0.6 }; // phone only: the space between the menu and the tagline, which the tube fills
     const measure = () => {
       const w = document.querySelectorAll<HTMLElement>('[class*="hero_word__"]');
       if (w.length < 2) return;
-      const top = w[0].getBoundingClientRect().bottom + scrollY;
-      const bottom = w[1].getBoundingClientRect().top + scrollY;
+      const h1 = w[0].parentElement!;
+      const box = h1.getBoundingClientRect();
+      const pad = getComputedStyle(h1);
+      const top = box.top + parseFloat(pad.paddingTop) + scrollY;
+      const bottom = box.bottom - parseFloat(pad.paddingBottom) + scrollY;
       const vh = innerHeight;
-      gap = { y: (vh / 2 - (top + bottom) / 2) / (vh / 2), s: Math.min(0.7, Math.max(0.22, ((bottom - top) * 0.95) / 466)) };
+      gap = { y: (vh / 2 - (top + bottom) / 2) / (vh / 2), s: Math.min(1.3, Math.max(0.22, ((bottom - top) * 1.0) / (vh * (innerWidth / vh < 0.8 ? 0.5 : 0.78)))) };
     };
     measure();
     addEventListener("resize", measure);
@@ -31,13 +33,12 @@ export default function TubeScroll() {
 
     const update = () => {
       story ??= document.querySelector("#story");
-      founder ??= document.querySelector("#founder");
       join ??= document.querySelector("#join");
-      if (!story || !founder || !join) return;
+      if (!story || !join) return;
       const vh = innerHeight;
       const narrow = innerWidth < 800; // on a phone the tube is a bit smaller so it clears the words
       const a = clamp(1 - story.getBoundingClientRect().top / vh); // hero -> corner
-      const fade = clamp((0.9 * vh - founder.getBoundingClientRect().top) / (0.5 * vh)); // leaves at founder
+      const fade = clamp((a - 0.35) / 0.45); // it fades while travelling down, so it never parks in the corner
       const j = clamp((vh - join.getBoundingClientRect().top) / (0.75 * vh)); // returns large at the end
       tube.x = j > 0 ? lerp(0.8, 0.62, j) : 0.01 + 0.79 * a;
       tube.y = j > 0 ? lerp(-0.62, 0.14, j) : lerp(narrow ? gap.y : 0, -0.62, a);
